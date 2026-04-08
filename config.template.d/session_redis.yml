@@ -1,0 +1,75 @@
+---
+##
+## Session: Redis Provider
+##
+## Important: Kubernetes (or HA) users must read https://www.authelia.com/t/statelessness
+##
+# session:
+  # redis:
+    # host: '127.0.0.1'
+    # port: 6379
+    ## Use a unix socket instead
+    # host: '/var/run/redis/redis.sock'
+
+    ## The connection timeout in the duration common syntax.
+    # timeout: '5 seconds'
+
+    ## The maximum number of retries on a failed command. Set it to 0 to disable retries.
+    # max_retries: 3
+
+    ## Username used for redis authentication. This is optional and a new feature in redis 6.0.
+    # username: 'authelia'
+
+    ## Password can also be set using a secret: https://www.authelia.com/c/secrets
+    # password: 'authelia'
+
+    ## This is the Redis DB Index https://redis.io/commands/select (sometimes referred to as database number, DB, etc).
+    # database_index: 0
+
+    ## The maximum number of concurrent active connections to Redis.
+    # maximum_active_connections: 8
+
+    ## The target number of idle connections to have open ready for work. Useful when opening connections is slow.
+    # minimum_idle_connections: 0
+
+    ## The Redis TLS configuration. If defined will require a TLS connection to the Redis instance(s).
+    # tls:
+      # server_name: 'myredis.example.com'
+      # skip_verify: false
+      # minimum_version: 'TLS1.2'
+      # maximum_version: 'TLS1.3'
+      # certificate_chain: |
+        # -----BEGIN CERTIFICATE-----
+        # ...
+        # -----END CERTIFICATE-----
+      # private_key: |
+        # -----BEGIN PRIVATE KEY-----
+        # ...
+        # -----END PRIVATE KEY-----
+
+    ## The Redis HA configuration options.
+    ## This provides specific options to Redis Sentinel, sentinel_name must be defined (Master Name).
+    # high_availability:
+      ## Sentinel Name / Master Name.
+      # sentinel_name: 'mysentinel'
+
+      ## Specific username for Redis Sentinel. The node username and password is configured above.
+      # sentinel_username: 'sentinel_specific_user'
+
+      ## Specific password for Redis Sentinel. The node username and password is configured above.
+      # sentinel_password: 'sentinel_specific_pass'
+
+      ## The additional nodes to pre-seed the redis provider with (for sentinel).
+      ## If the host in the above section is defined, it will be combined with this list to connect to sentinel.
+      ## For high availability to be used you must have either defined; the host above or at least one node below.
+      # nodes:
+        # - host: 'sentinel-node1'
+        #   port: 6379
+        # - host: 'sentinel-node2'
+        #   port: 6379
+
+      ## Choose the host with the lowest latency.
+      # route_by_latency: false
+
+      ## Choose the host randomly.
+      # route_randomly: false

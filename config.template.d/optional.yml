@@ -1,0 +1,137 @@
+---
+##
+## NTP Configuration
+##
+## This is used to validate the servers time is accurate enough to validate TOTP.
+# ntp:
+  ## The address of the NTP server to connect to in the address common syntax.
+  ## Format: [<scheme>://]<hostname>[:<port>].
+  ## Square brackets indicate optional portions of the format. Scheme must be 'udp', 'udp4', or 'udp6'.
+  ## The default scheme is 'udp'. The default port is '123'.
+  # address: 'udp://time.cloudflare.com:123'
+
+  ## NTP version.
+  # version: 4
+
+  ## Maximum allowed time offset between the host and the NTP server in the duration common syntax.
+  # max_desync: '3 seconds'
+
+  ## Disables the NTP check on startup entirely. This means Authelia will not contact a remote service at all if you
+  ## set this to true, and can operate in a truly offline mode.
+  # disable_startup_check: false
+
+  ## The default of false will prevent startup only if we can contact the NTP server and the time is out of sync with
+  ## the NTP server more than the configured max_desync. If you set this to true, an error will be logged but startup
+  ## will continue regardless of results.
+  # disable_failure: false
+
+##
+## Identity Validation Configuration
+##
+## This configuration tunes the identity validation flows.
+# identity_validation:
+
+  ## Reset Password flow. Adjusts how the reset password flow operates.
+  # reset_password:
+    ## Maximum allowed time before the JWT is generated and when the user uses it in the duration common syntax.
+    # jwt_lifespan: '5 minutes'
+
+    ## The algorithm used for the Reset Password JWT.
+    # jwt_algorithm: 'HS256'
+
+    ## The secret key used to sign and verify the JWT.
+    # jwt_secret: 'a_very_important_secret'
+
+  ## Elevated Session flows. Adjusts the flow which require elevated sessions for example managing credentials, adding,
+  ## removing, etc.
+  # elevated_session:
+    ## Maximum allowed lifetime after the One-Time Code is generated that it is considered valid.
+    # code_lifespan: '5 minutes'
+
+    ## Maximum allowed lifetime after the user uses the One-Time Code and the user must perform the validation again in
+    ## the duration common syntax.
+    # elevation_lifespan: '10 minutes'
+
+    ## Number of characters the one-time password contains.
+    # characters: 8
+
+    ## In addition to the One-Time Code requires the user performs a second factor authentication.
+    # require_second_factor: false
+
+    ## Skips the elevation requirement and entry of the One-Time Code if the user has performed second factor
+    ## authentication.
+    # skip_second_factor: false
+
+##
+## Definitions
+##
+## The definitions are used in other areas as reference points to reduce duplication.
+##
+# definitions:
+  ## The user attribute definitions.
+  # user_attributes:
+    ## The name of the definition.
+    # definition_name:
+      ## The common expression language expression for this definition.
+      # expression: ''
+
+  ## The network definitions.
+  # network:
+    ## The name of the definition followed by the list of CIDR network addresses in this definition.
+    # internal:
+      # - '10.10.0.0/16'
+      # - '172.16.0.0/12'
+      # - '192.168.2.0/24'
+    # VPN:
+      # - '10.9.0.0/16'
+
+##
+## Password Policy Configuration.
+##
+# password_policy:
+
+  ## The standard policy allows you to tune individual settings manually.
+  # standard:
+    # enabled: false
+
+    ## Require a minimum length for passwords.
+    # min_length: 8
+
+    ## Require a maximum length for passwords.
+    # max_length: 0
+
+    ## Require uppercase characters.
+    # require_uppercase: true
+
+    ## Require lowercase characters.
+    # require_lowercase: true
+
+    ## Require numeric characters.
+    # require_number: true
+
+    ## Require special characters.
+    # require_special: true
+
+  ## zxcvbn is a well known and used password strength algorithm. It does not have tunable settings.
+  # zxcvbn:
+    # enabled: false
+
+    ## Configures the minimum score allowed.
+    # min_score: 3
+
+##
+## Privacy Policy Configuration
+##
+## Parameters used for displaying the privacy policy link and drawer.
+# privacy_policy:
+
+  ## Enables the display of the privacy policy using the policy_url.
+  # enabled: false
+
+  ## Enables the display of the privacy policy drawer which requires users accept the privacy policy
+  ## on a per-browser basis.
+  # require_user_acceptance: false
+
+  ## The URL of the privacy policy document. Must be an absolute URL and must have the 'https://' scheme.
+  ## If the privacy policy enabled option is true, this MUST be provided.
+  # policy_url: ''

@@ -1,0 +1,9 @@
+---
+##
+## Session: memory (default)
+##
+## No configuration needed — Authelia uses in-memory sessions when no redis
+## provider is defined. Sessions are lost on container restart.
+##
+## Only suitable for development/testing.
+## For production, use session_redis.yml instead.

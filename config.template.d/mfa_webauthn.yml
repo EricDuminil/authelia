@@ -1,0 +1,56 @@
+---
+##
+## WebAuthn Configuration
+##
+## Parameters used for WebAuthn.
+# webauthn:
+  ## Disable WebAuthn.
+  # disable: false
+
+  ## Enables logins via a Passkey.
+  # enable_passkey_login: false
+
+  ## The display name the browser should show the user for when using WebAuthn to login/register.
+  # display_name: 'Authelia'
+
+  ## Conveyance preference controls if we collect the attestation statement including the AAGUID from the device.
+  ## Options are none, indirect, direct.
+  # attestation_conveyance_preference: 'indirect'
+
+  ## The interaction timeout for WebAuthn dialogues in the duration common syntax.
+  # timeout: '60 seconds'
+
+  ## Authenticator Filtering.
+  # filtering:
+    ## Prohibits registering Authenticators that claim they can export their credentials in some way.
+    # prohibit_backup_eligibility: false
+
+    ## Permitted AAGUID's. If configured specifically only allows the listed AAGUID's.
+    # permitted_aaguids: []
+
+    ## Prohibited AAGUID's. If configured prohibits the use of specific AAGUID's.
+    # prohibited_aaguids: []
+
+  ## Selection Criteria controls the preferences for registration.
+  # selection_criteria:
+    ## The attachment preference. Either 'cross-platform' for dedicated authenticators, or 'platform' for embedded
+    ## authenticators.
+    # attachment: 'cross-platform'
+
+    ## The discoverability preference. Options are 'discouraged', 'preferred', and 'required'.
+    # discoverability: 'discouraged'
+
+    ## User verification controls if the user must make a gesture or action to confirm they are present.
+    ## Options are required, preferred, discouraged.
+    # user_verification: 'preferred'
+
+  ## Metadata Service validation via MDS3.
+  # metadata:
+    # enabled: false
+    # cache_policy: 'strict'
+    # validate_trust_anchor: true
+    # validate_entry: true
+    # validate_entry_permit_zero_aaguid: false
+    # validate_status: true
+    # validate_status_permitted: ~
+    # validate_status_prohibited: ~
